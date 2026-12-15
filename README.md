@@ -36,4 +36,4 @@ After a wipe the commit ids change: in a local clone, run `git fetch && git rese
 - Every post is a commit to [`posts.json`](posts.json), made through the GitHub API with the teacher's token. These commits start with `[board]`, which is how WIPE HISTORY tells them from code commits.
 - Students' pages check `posts.json` on GitHub Pages every 15 seconds. Pages takes about a minute to publish a change.
 - So that students don't have to wait for that, new posts are also pushed instantly through [ntfy.sh](https://ntfy.sh) (free, no account), on the topic set in [`config.js`](config.js). Anyone who knows the topic could push to it, so a pushed post that never reaches `posts.json` disappears after 6 minutes. Set `ntfyTopic: ''` to turn this off.
-- No build step: plain HTML, CSS and JavaScript.
+- No build step: plain HTML, CSS and JavaScript. When you change a file, bump the `?v=` number on the files in `index.html` and the version in the footer, so browsers don't keep running the old version from cache.

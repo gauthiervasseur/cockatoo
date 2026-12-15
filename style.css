@@ -248,3 +248,4 @@ dialog::backdrop { background: rgba(5, 0, 15, .75); }
 dialog h2 { font-family: var(--pixel); font-size: 14px; color: var(--pink); }
 dialog input { width: 100%; }
 dialog code { color: var(--cyan); }
+.version { opacity: .5; margin-left: 8px; }
