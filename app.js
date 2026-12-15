@@ -17,6 +17,9 @@
   const API = `https://api.github.com/repos/${C.owner}/${C.repo}`;
   const PENDING_TTL = 6 * 60 * 1000; // a pushed post must reach posts.json within this time
   const FAST_POLL = 4000;
+  const BOARD_TAG = '[board] '; // marks commits made from the page, so a wipe can tell them from code commits
+  // Board commits made before BOARD_TAG existed
+  const LEGACY_BOARD = /^((PROMPT|CODE|DATA|RESULT|NOTE): |Delete (PROMPT|CODE|DATA|RESULT|NOTE)$|Clear board$)/;
 
   let published = [];
   const pending = new Map(); // id -> { post, at }: pushed by ntfy, not yet in posts.json
@@ -273,7 +276,7 @@
       doc.posts = (doc.posts || []).filter(validPost);
       change(doc);
       doc.updated = new Date().toISOString();
-      const body = { message, branch: C.branch, content: b64encode(JSON.stringify(doc, null, 2) + '\n') };
+      const body = { message: `${BOARD_TAG}${message}`, branch: C.branch, content: b64encode(JSON.stringify(doc, null, 2) + '\n') };
       if (sha) body.sha = sha;
       const r = await fetch(`${API}/contents/${C.path}`, {
         method: 'PUT',
@@ -360,6 +363,75 @@
     });
   }
 
+  // Rewrites the branch so no commit ever contained a post: every board commit is dropped and every
+  // code commit is recreated (same message, author and date) with an empty posts.json.
+  async function wipeHistory() {
+    const gh = async (path, opts = {}) => {
+      const r = await fetch(`${API}${path}`, {
+        ...opts,
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+        cache: 'no-store',
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(`GitHub ${r.status}${err.message ? `: ${err.message}` : ''}`);
+      }
+      return r.json();
+    };
+    const post = (path, body) => gh(path, { method: 'POST', body: JSON.stringify(body) });
+
+    say('READING HISTORY…');
+    const head = (await gh(`/git/ref/heads/${C.branch}`)).object.sha;
+    const commits = [];
+    for (let page = 1; ; page++) {
+      const batch = await gh(`/commits?sha=${head}&per_page=100&page=${page}`);
+      commits.push(...batch);
+      if (batch.length < 100) break;
+    }
+    if (commits.some((c) => c.parents.length > 1)) throw new Error('History has merge commits; wipe it from git instead');
+    const isBoard = (m) => m.startsWith(BOARD_TAG) || LEGACY_BOARD.test(m);
+    const keep = commits.reverse().filter((c) => !isBoard(c.commit.message));
+    if (!keep.length) throw new Error('No code commit found, nothing to rebuild on');
+
+    const empty = await post('/git/blobs', {
+      content: JSON.stringify({ updated: new Date().toISOString(), posts: [] }, null, 2) + '\n',
+      encoding: 'utf-8',
+    });
+    let parent = null;
+    for (const [i, c] of keep.entries()) {
+      say(`REWRITING ${i + 1}/${keep.length}…`);
+      const tree = await post('/git/trees', {
+        base_tree: c.commit.tree.sha,
+        tree: [{ path: C.path, mode: '100644', type: 'blob', sha: empty.sha }],
+      });
+      const { author, committer, message } = c.commit;
+      const commit = await post('/git/commits', {
+        message, author, committer, tree: tree.sha, parents: parent ? [parent] : [],
+      });
+      parent = commit.sha;
+    }
+    await gh(`/git/refs/heads/${C.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: parent, force: true }) });
+    return commits.length - keep.length;
+  }
+
+  async function onWipe(e) {
+    armed(e.currentTarget, 'ERASE FOREVER?', async () => {
+      const btn = $('#wipe-history');
+      btn.disabled = true;
+      try {
+        const removed = await wipeHistory();
+        pending.clear();
+        notify({ k: 'clear' });
+        setPublished([]);
+        say(`HISTORY WIPED: ${removed} board commit${removed === 1 ? '' : 's'} erased`, 'ok');
+      } catch (err) {
+        say(err.message, 'bad');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   // ---------- Teacher login ----------
   function applyRole() {
     $('#composer').hidden = !isTeacher();
@@ -432,6 +504,7 @@
 
     $('#send').addEventListener('click', send);
     $('#clear-board').addEventListener('click', clearBoard);
+    $('#wipe-history').addEventListener('click', onWipe);
     $('#post-body').addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); }
     });
