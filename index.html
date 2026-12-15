@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cockatoo</title>
+  <link rel="icon" id="favicon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="brand">
+      <span id="logo" class="logo" aria-hidden="true"></span>
+      <h1>COCKATOO</h1>
+    </div>
+    <p class="tagline">&gt; what the teacher just sent<span class="cursor">_</span></p>
+    <div class="toolbar">
+      <span id="status" class="status" title="Connection">● CONNECTING</span>
+      <span class="filters" id="filters" role="group" aria-label="Show"></span>
+      <button class="btn small" id="smaller" title="Smaller text">A−</button>
+      <button class="btn small" id="bigger" title="Bigger text">A+</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="composer" class="composer" hidden>
+      <div class="composer-head">
+        <span class="composer-title">TRANSMIT</span>
+        <div class="types" id="type-picker" role="radiogroup" aria-label="Type"></div>
+      </div>
+      <div class="composer-row">
+        <input id="post-title" type="text" placeholder="Title (optional)" autocomplete="off">
+        <select id="post-lang" title="Language for code">
+          <option value="">auto</option>
+          <option>python</option><option>sql</option><option>javascript</option>
+          <option>typescript</option><option>bash</option><option>r</option>
+          <option>json</option><option>yaml</option><option>html</option>
+          <option>css</option><option>markdown</option><option>plaintext</option>
+        </select>
+      </div>
+      <textarea id="post-body" spellcheck="false" placeholder="Paste a prompt, code, data or a result…"></textarea>
+      <div class="composer-row end">
+        <span class="hint">⌘/Ctrl + Enter to send</span>
+        <span id="send-msg" class="send-msg" role="status"></span>
+        <button class="btn danger" id="clear-board">CLEAR BOARD</button>
+        <button class="btn primary" id="send">SEND ▶</button>
+      </div>
+    </section>
+
+    <section id="feed" class="feed" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>NO TRANSMISSIONS YET<br><span>Stand by… new posts appear here by themselves.</span></p>
+  </main>
+
+  <footer>
+    <span>INSERT COIN ▸ COPY ▸ PASTE</span>
+    <button class="link" id="teacher-btn">teacher</button>
+  </footer>
+
+  <dialog id="login">
+    <form method="dialog" id="login-form">
+      <h2>TEACHER LOGIN</h2>
+      <p>Paste a GitHub fine-grained token with <b>Contents: read and write</b> on the
+        <code id="repo-name"></code> repository only. It stays in this browser.</p>
+      <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+      <p id="login-msg" class="send-msg"></p>
+      <div class="composer-row end">
+        <button class="btn" value="cancel" formnovalidate>CANCEL</button>
+        <button class="btn primary" id="login-ok" value="default">LOG IN</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
