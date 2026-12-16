@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:58:38.425Z",
+  "updated": "2026-12-16T12:59:11.316Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -8,6 +8,14 @@
       "lang": "",
       "body": "Were you can lazily paste the instructor's prompt and code...",
       "at": "2026-12-16T12:58:38.003Z"
+    },
+    {
+      "id": "mxq503ox6w8i",
+      "type": "note",
+      "title": "Welcome to Cockatoo",
+      "lang": "",
+      "body": "Were you can lazily paste the instructor's prompt and code...",
+      "at": "2026-12-16T12:59:10.641Z"
     }
   ]
 }
