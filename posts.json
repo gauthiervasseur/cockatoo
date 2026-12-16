@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:51:12.730Z",
+  "updated": "2026-12-16T15:38:34.285Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -120,6 +120,14 @@
       "lang": "",
       "body": "# Permutation importance: how much R² drops when one feature is shuffled. New table: importance.\nfrom sklearn.inspection import permutation_importance\n\nresult = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=42, scoring=\"r2\")\nimportance = pd.Series(result.importances_mean, index=X.columns).sort_values()\n\nfig, ax = plt.subplots(figsize=(8, 5))\nax.barh(importance.index, importance.values)\nax.set_xlabel(\"Drop in R² when the feature is shuffled\")\nax.set_title(\"Which features matter most\")\nplt.show()",
       "at": "2026-12-16T13:51:12.282Z"
+    },
+    {
+      "id": "mxqap2ps8ci2",
+      "type": "prompt",
+      "title": "",
+      "lang": "",
+      "body": "data/P000-008267_ZDV_KMT - Results - Test Case 1 - Decanting_1_en_201745728.xlsx\n\nThis Excel spreadsheet is used to gather data about projects. Several people collaborate on this spreadsheet to input their feedback, the problems, etc. I want to replace this spreadsheet with an HTML file that's going to be in the style of Horizon. You can look up the style. It's styles/horizon.css. And I want this HTML file to have similar tabs as Excel and enable the collaborators to input their data in there. I might down the road put some rules so that they cannot input everything. I might have to input and sometimes edit what I said. And of course, once I'm done reviewing or inputting, I want to have a save button that's going to lock the data within the HTML. Later, I want to be able to reopen the HTML, add new data, or alter the data I input previously. For the tabs, I want to be able to export a clean CSV from the data that was exported. Also, from the nature of the tab, when I input something, I would love to see, if it is relevant, a graphic representation of the data I input so that I can have a visual check.",
+      "at": "2026-12-16T15:38:33.856Z"
     }
   ]
 }
