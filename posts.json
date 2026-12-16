@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:46:30.430Z",
+  "updated": "2026-12-16T13:46:42.385Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -96,6 +96,14 @@
       "lang": "",
       "body": "plot predicted against actual charges",
       "at": "2026-12-16T13:46:29.983Z"
+    },
+    {
+      "id": "mxq6p7s8xkrh",
+      "type": "code",
+      "title": "",
+      "lang": "",
+      "body": "# Scatter plot of predicted against actual charges on the test set; on the dashed line, prediction = actual.\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots(figsize=(8, 8))\nax.scatter(y_test, y_pred, alpha=0.6, edgecolor=\"white\")\ntop = max(y_test.max(), y_pred.max())\nax.plot([0, top], [0, top], color=\"black\", linestyle=\"--\")\nax.set_xlabel(\"Actual charges ($)\")\nax.set_ylabel(\"Predicted charges ($)\")\nax.set_title(\"Predicted against actual charges (test set)\")\nplt.show()",
+      "at": "2026-12-16T13:46:41.960Z"
     }
   ]
 }
