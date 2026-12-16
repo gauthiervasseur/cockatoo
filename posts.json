@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:50:58.063Z",
+  "updated": "2026-12-16T13:51:12.730Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -112,6 +112,14 @@
       "lang": "",
       "body": "show which features matter most",
       "at": "2026-12-16T13:50:57.629Z"
+    },
+    {
+      "id": "mxq6v0d64ol0",
+      "type": "code",
+      "title": "",
+      "lang": "",
+      "body": "# Permutation importance: how much R² drops when one feature is shuffled. New table: importance.\nfrom sklearn.inspection import permutation_importance\n\nresult = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=42, scoring=\"r2\")\nimportance = pd.Series(result.importances_mean, index=X.columns).sort_values()\n\nfig, ax = plt.subplots(figsize=(8, 5))\nax.barh(importance.index, importance.values)\nax.set_xlabel(\"Drop in R² when the feature is shuffled\")\nax.set_title(\"Which features matter most\")\nplt.show()",
+      "at": "2026-12-16T13:51:12.282Z"
     }
   ]
 }
