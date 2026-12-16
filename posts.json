@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:43:50.546Z",
+  "updated": "2026-12-16T13:43:57.560Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -80,6 +80,14 @@
       "lang": "",
       "body": "Can you calculate MAPE",
       "at": "2026-12-16T13:43:50.151Z"
+    },
+    {
+      "id": "mxq6lomjddig",
+      "type": "code",
+      "title": "",
+      "lang": "",
+      "body": "# MAPE: on average, how far off the prediction is, in % of the actual charges (test set).\nfrom sklearn.metrics import mean_absolute_percentage_error\n\nmape = mean_absolute_percentage_error(y_test, y_pred)\nf\"MAPE on test set: {mape:.1%}\"",
+      "at": "2026-12-16T13:43:57.163Z"
     }
   ]
 }
