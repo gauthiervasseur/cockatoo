@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:20:38.944Z",
+  "updated": "2026-12-16T13:24:00.629Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -56,6 +56,14 @@
       "lang": "",
       "body": "# Summary of every column: data type, smallest and largest value, and number of nulls.\nsummary = pd.DataFrame({\n    \"type\": df.dtypes.astype(str),\n    \"min\": df.min(),\n    \"max\": df.max(),\n    \"nulls\": df.isna().sum(),\n    \"has nulls\": df.isna().any(),\n})\n\nsummary",
       "at": "2026-12-16T13:20:38.552Z"
+    },
+    {
+      "id": "mxq5w11keyjb",
+      "type": "code",
+      "title": "ML Regression",
+      "lang": "",
+      "body": "This is the table structure:\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>type</th>\n      <th>min</th>\n      <th>max</th>\n      <th>nulls</th>\n      <th>has nulls</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>person_id</th>\n      <td>int64</td>\n      <td>1</td>\n      <td>1338</td>\n      <td>0</td>\n      <td>False</td>\n    </tr>\n    <tr>\n      <th>age</th>\n      <td>float64</td>\n      <td>18.0</td>\n      <td>64.0</td>\n      <td>1</td>\n      <td>True</td>\n    </tr>\n    <tr>\n      <th>sex</th>\n      <td>str</td>\n      <td>female</td>\n      <td>male</td>\n      <td>0</td>\n      <td>False</td>\n    </tr>\n    <tr>\n      <th>bmi</th>\n      <td>float64</td>\n      <td>15.96</td>\n      <td>53.13</td>\n      <td>4</td>\n      <td>True</td>\n    </tr>\n    <tr>\n      <th>children</th>\n      <td>int64</td>\n      <td>0</td>\n      <td>5</td>\n      <td>0</td>\n      <td>False</td>\n    </tr>\n    <tr>\n      <th>smoker</th>\n      <td>str</td>\n      <td>no</td>\n      <td>yes</td>\n      <td>1</td>\n      <td>True</td>\n    </tr>\n    <tr>\n      <th>region</th>\n      <td>str</td>\n      <td>northeast</td>\n      <td>southwest</td>\n      <td>6</td>\n      <td>True</td>\n    </tr>\n    <tr>\n      <th>total_charges</th>\n      <td>float64</td>\n      <td>1121.8739</td>\n      <td>63770.43</td>\n      <td>0</td>\n      <td>False</td>\n    </tr>\n  </tbody>\n</table>\n</div>\n\nCan you train a machine learning regression model that predicts the field total_charges using all the other features except, of course, person_id?",
+      "at": "2026-12-16T13:24:00.200Z"
     }
   ]
 }
