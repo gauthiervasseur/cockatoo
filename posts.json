@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:20:10.212Z",
+  "updated": "2026-12-16T13:20:38.944Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -48,6 +48,14 @@
       "lang": "",
       "body": "Create a new cell: list all the columns, their data types and the extreme value, and if there nulls.",
       "at": "2026-12-16T13:20:09.831Z"
+    },
+    {
+      "id": "mxq5rpg87ejo",
+      "type": "code",
+      "title": "List code",
+      "lang": "",
+      "body": "# Summary of every column: data type, smallest and largest value, and number of nulls.\nsummary = pd.DataFrame({\n    \"type\": df.dtypes.astype(str),\n    \"min\": df.min(),\n    \"max\": df.max(),\n    \"nulls\": df.isna().sum(),\n    \"has nulls\": df.isna().any(),\n})\n\nsummary",
+      "at": "2026-12-16T13:20:38.552Z"
     }
   ]
 }
