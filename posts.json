@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:14:12.226Z",
+  "updated": "2026-12-16T13:20:10.212Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -40,6 +40,14 @@
       "lang": "",
       "body": "# Load the insurance CSV file into a table called df and show the first rows.\nimport pandas as pd\n\ndf = pd.read_csv(\"cases/ML/regression/Insurance_Costs.csv\")\n\ndf.head()",
       "at": "2026-12-16T13:14:11.785Z"
+    },
+    {
+      "id": "mxq5r3afjng1",
+      "type": "prompt",
+      "title": "List",
+      "lang": "",
+      "body": "Create a new cell: list all the columns, their data types and the extreme value, and if there nulls.",
+      "at": "2026-12-16T13:20:09.831Z"
     }
   ]
 }
