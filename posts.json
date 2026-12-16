@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:13:41.587Z",
+  "updated": "2026-12-16T13:14:12.226Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -32,6 +32,14 @@
       "lang": "",
       "body": "cases/ML/regression/Insurance_Costs.csv\n\nfor the CSV file at the path above, write the Python code in the first cell of my notebook to load this data frame as a data frame called df.",
       "at": "2026-12-16T13:13:41.212Z"
+    },
+    {
+      "id": "mxq5jf0p1n75",
+      "type": "code",
+      "title": "Code",
+      "lang": "",
+      "body": "# Load the insurance CSV file into a table called df and show the first rows.\nimport pandas as pd\n\ndf = pd.read_csv(\"cases/ML/regression/Insurance_Costs.csv\")\n\ndf.head()",
+      "at": "2026-12-16T13:14:11.785Z"
     }
   ]
 }
