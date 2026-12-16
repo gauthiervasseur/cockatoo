@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:46:42.385Z",
+  "updated": "2026-12-16T13:50:58.063Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -104,6 +104,14 @@
       "lang": "",
       "body": "# Scatter plot of predicted against actual charges on the test set; on the dashed line, prediction = actual.\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots(figsize=(8, 8))\nax.scatter(y_test, y_pred, alpha=0.6, edgecolor=\"white\")\ntop = max(y_test.max(), y_pred.max())\nax.plot([0, top], [0, top], color=\"black\", linestyle=\"--\")\nax.set_xlabel(\"Actual charges ($)\")\nax.set_ylabel(\"Predicted charges ($)\")\nax.set_title(\"Predicted against actual charges (test set)\")\nplt.show()",
       "at": "2026-12-16T13:46:41.960Z"
+    },
+    {
+      "id": "mxq6up25h6vd",
+      "type": "prompt",
+      "title": "",
+      "lang": "",
+      "body": "show which features matter most",
+      "at": "2026-12-16T13:50:57.629Z"
     }
   ]
 }
