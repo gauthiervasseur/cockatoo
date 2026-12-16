@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:59:11.316Z",
+  "updated": "2026-12-16T13:07:14.372Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -16,6 +16,14 @@
       "lang": "",
       "body": "Were you can lazily paste the instructor's prompt and code...",
       "at": "2026-12-16T12:59:10.641Z"
+    },
+    {
+      "id": "mxq5agm1jke3",
+      "type": "prompt",
+      "title": "",
+      "lang": "",
+      "body": "HORIZON_Reporting.ipynb\n\nusing the notebook above as a base, create a new notebook that will be about predicting insurance costs with a machine learning model. We will perform a regression to predict the cost.",
+      "at": "2026-12-16T13:07:13.945Z"
     }
   ]
 }
