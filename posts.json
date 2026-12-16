@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T13:07:14.372Z",
+  "updated": "2026-12-16T13:13:41.587Z",
   "posts": [
     {
       "id": "mxq4zeib4lvm",
@@ -24,6 +24,14 @@
       "lang": "",
       "body": "HORIZON_Reporting.ipynb\n\nusing the notebook above as a base, create a new notebook that will be about predicting insurance costs with a machine learning model. We will perform a regression to predict the cost.",
       "at": "2026-12-16T13:07:13.945Z"
+    },
+    {
+      "id": "mxq5irfgy01c",
+      "type": "prompt",
+      "title": "Load",
+      "lang": "",
+      "body": "cases/ML/regression/Insurance_Costs.csv\n\nfor the CSV file at the path above, write the Python code in the first cell of my notebook to load this data frame as a data frame called df.",
+      "at": "2026-12-16T13:13:41.212Z"
     }
   ]
 }
